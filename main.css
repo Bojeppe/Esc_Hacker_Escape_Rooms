@@ -632,10 +632,81 @@ main{
     }
 
     .site-footer h3{
-        font-size: 1rem;                /*fixar storlkene på titlarna i footer*/
+        font-size: 1rem;
+        /*fixar storlkene på titlarna i footer*/
     }
 
 
 }
 
+.form-background {
+    background-color: #011827;
+}
 
+.contact-us {
+    display: flex;
+    margin: 40px
+}
+
+.contact-us img {
+    width: 50%;
+    margin-right: 40px;
+}
+
+.contact-us-form {
+    margin: auto;
+}
+
+.contact-us-form h1 {
+    color: white;
+}
+
+.contact-us-form label,
+.contact-us-form input {
+    display: block;
+}
+
+.contact-us-form label {
+    color: white;
+    font-size: 10px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.contact-us-form input {
+    width: 400px;
+    padding: 4px;
+}
+
+.contact-us-form input:last-of-type {
+    padding: 30px 0;
+}
+
+.contact-us-form button {
+    margin-top: 12px;
+    color: white;
+    background-color: #E3170A;
+    border: none;
+    padding: 6px 20px;
+    border-radius: 2px;
+    font-weight: bold;
+}
+
+.contact-us-form button:hover {
+    cursor: pointer;
+}
+
+.form-background a {
+    color: #8ACFE5;
+    text-decoration: none;
+    margin: auto;
+    border: 2px solid;
+    border-radius: 2px;
+    padding: 12px 30px;
+    font-weight: bold;
+}
+
+.form-background a:hover {
+    color: #36769D;
+    cursor: pointer;
+}
