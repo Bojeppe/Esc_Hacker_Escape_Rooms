@@ -19,7 +19,7 @@ main{
 
 /*>------HEADER------<*/
 .site-header{
-    background: #011827;
+    background: #021928;
     color: #FFFFFF;
     padding: 1rem 1.5rem 0;
 } 
@@ -113,7 +113,7 @@ main{
 
 .btn-secondary{
     background: #8ACFE5;
-    color: #011827;
+    color: #021928;
 }
 
 .btn:hover{
@@ -257,7 +257,7 @@ main{
 
 /*---->MÖRKBLÅA STORY RUTAN----<*/
 .story{
-    background: #011827;
+    background: #021928;
     color: white;
     text-align: center;             /*texten + knapp blir centrerad*/
     padding: 5rem 1.5rem;
@@ -329,7 +329,7 @@ main{
 /*>----FOOTER----<*/
 
 .site-footer{
-    background: #011827;
+    background: #021928;
     color: white;
     padding: 5rem 1.5rem;
 }
@@ -427,7 +427,7 @@ main{
         content: "";
         position: absolute;
         inset: 1.1rem;                                    /*margin runt lådan*/
-        background: #011827;
+        background: #021928;
 
         box-shadow: 0 0 14px rgba(0, 0, 0, 0.3);        /*skugga på meny lådan OM DET ENS FINNS EN -_- */
         z-index: -1;                    /*blir över "gråa bakgrunden" men bakom länkarna */
