@@ -25,7 +25,7 @@ return challenges.filter((challenge) => {
     
 //Kontroll av SÖKRUTAN, söker mot type, title, description och labels.
   const searchFilter =
-    searchQuery.length <= 1 || //Längd måste vara minst 1 bokstav. 
+    searchQuery.length <= 2 || //Sökningen börjar när man skrivit minst 3 bokstäver. 
     challenge.title.toLowerCase().includes(searchQuery) || 
     challenge.description.toLowerCase().includes(searchQuery);
 
