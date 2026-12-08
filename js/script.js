@@ -1,5 +1,4 @@
-import { getAvailableTimes } from "./api.js";
-
+import { getAvailableTimes, createReservation } from "./api.js";
 const nav = document.querySelector(".main-nav");
 const openBtn = document.querySelector(".menu-toggle");
 const closeBtn = document.querySelector(".menu-close");
@@ -79,9 +78,23 @@ document.querySelector("#modal-background").addEventListener("click", (event) =>
 // Josefs JS
 const bookingForm = document.querySelector(".booking-form");
 
-bookingForm.addEventListener("submit", function (event) {
+bookingForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    document.querySelector(".booking-step-2").style.display = "none";
-    document.querySelector(".booking-step-3").style.display = "block";
+    try {
+        await createReservation({
+            challenge: challengeId,
+            name: document.querySelector("#bookingName").value,
+            email: document.querySelector("#bookingEmail").value,
+            date: selectedDate,
+            time: document.querySelector("#bookingTime").value,
+            participants: Number(document.querySelector("#bookingPlayers").value)
+        });
+
+        document.querySelector(".booking-step-2").style.display = "none";
+        document.querySelector(".booking-step-3").style.display = "block";
+
+    } catch (error) {
+        alert(error.message);
+    }
 });

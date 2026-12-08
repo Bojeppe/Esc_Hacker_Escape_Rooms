@@ -65,15 +65,37 @@ body {
   display: none;
   background-color: white;
   padding: 20px;
+  position:fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  border-radius:10px;
 }
+
 
 .booking-step-3 {
   display: none;
   background-color: white;
   padding: 20px;
+  position:fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .booking-form input {
   display: block;
   margin-bottom: 10px;
+  width: 100%;
+
+  padding: 10px;
+  box-sizing: border-box;
+}
+.booking-form button {
+ background-color: purple;
+ color: white;
+ padding: 10px 20px;
+ border-radius: 5px;
+ border: none;
 }
