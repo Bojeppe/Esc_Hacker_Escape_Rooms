@@ -82,6 +82,12 @@
     color: #a5a4a4; /* Ändrar textfärgen på knapparna */
 } 
 
+.tag-filters button:hover{
+    transition-duration: 0.3s;
+    filter: brightness(0.75);
+    color: black;
+}
+
 .Cryptography .web {
     background-color: #929191;
     color: #f7f6f6; 

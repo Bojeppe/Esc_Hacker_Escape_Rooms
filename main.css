@@ -117,7 +117,7 @@ main{
 }
 
 .btn:hover{
-    filter: brightness(1.1);       /*knapparna lyser upp EJ I UPPGIFTEN MEN GÖR DET FÖR DET ÄR EN KNAPP!*/
+    filter: brightness(0.9);       /*knapparna lyser upp EJ I UPPGIFTEN MEN GÖR DET FÖR DET ÄR EN KNAPP!*/
 }
 
 
