@@ -1,0 +1,186 @@
+*{ box-sizing: border-box; margin: 0; padding: 0;}
+
+body{
+    font-family: "Roboto", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.scroll-fix{
+    overflow: hidden;       /*sidan under menyn kommer inte kunna scrollas nu*/
+}
+
+/*>------HEADER------<*/
+.site-header{
+    background: #021928;
+    color: #FFFFFF;
+    padding: 1rem 1.5rem 0;
+} 
+
+.brand{
+    display: flex;          
+    align-items: center;    /*så text är "mitten bredvid loggan"*/
+    gap: 1.3rem;            /*mellanrummet mellan loggan + text*/
+}
+
+.logo{
+    width: clamp(60px, 12vw, 150px);
+    height: auto;
+}
+
+/*>----MAIN NAV----<*/
+.main-nav ul {
+    list-style: none;           /*bort med punkterna*/
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 3rem;
+    padding: 1.5rem 0 1rem;     /*INTE ett fel utan DET SKA VARA SÅ 0 1rem*/
+}
+
+.main-nav a{
+    color: white;
+    text-decoration: none;      /*tar bort den där fulla "underlinjen"*/
+    font-weight: bold;          /*tjock text*/
+    font-size: 1.1rem;
+}
+
+.main-nav a:hover {color: #8ACFE5;}     /*Horar du över länkarna så blir dom ljusblå*/
+
+/*>----HAMBURGAR KNAPP----<*/
+.menu-close, .menu-toggle{
+    display: none;                      /*gömmer/ÖPPNAR hamburgar menyn på desktop*/
+}
+
+/*>----KNAPPAR----<*/
+.btn{
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: inline-block;
+    padding: 1.1rem 2.5rem;     /*kanske öka 2.2remen om gapet blir för tajt */
+    border-radius: 4px;
+    min-width: 15rem;           /*KANSKE TA BORT = LIKA LÅNGA KNAPPAR   */
+}
+
+.btn-primary{
+    background: #E3170A; 
+    color: white;
+}
+
+.btn-secondary{
+    background: #8ACFE5;
+    color: #021928;
+}
+
+.btn-outline{
+    background: transparent;
+    color: #8ACFE5 ;
+    border: 2px solid #8ACFE5;
+}
+
+.btn-outline:hover{                 /*horar du på read the full story knappen lyser den lite*/
+    background: rgba(138, 206, 229, 0.23);
+    filter: none;
+}
+
+.btn:hover{
+    filter: brightness(0.9);       /*knapparna lyser upp EJ I UPPGIFTEN MEN GÖR DET FÖR DET ÄR EN KNAPP!*/
+}
+
+
+
+/*>----FEATUR BANNERS, bild bakom en mörk hinna, med centrerad text----<*/
+.feature-banners{
+    display: flex;
+    flex-direction: column;
+}
+
+.feature{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    min-height: 15rem;
+    
+    padding: 4rem 1.5rem;
+    overflow: hidden;
+}
+
+.feature > img{
+    position: absolute;
+    inset: 0;
+    width:100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.feature::after{                /*Blir den här mörka hinnan så texten alltid syns*/
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 25, 40, 0.5);
+    z-index: 1;
+}
+
+
+
+
+
+
+/*>----FOOTER----<*/
+
+.site-footer{
+    background: #021928;
+    color: white;
+    padding: 5rem 1.5rem;
+}
+
+.footer-content{
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-about{
+    max-width: 480px;
+}
+
+.site-footer h3{
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;                  /*lite space neråt så det är uttrymme mellan TITTLEN och vanliga texten*/
+}
+
+.site-footer p , .site-footer a{ 
+    line-height: 1.4;
+}
+
+.site-footer ul{ 
+    list-style: none;
+}
+
+.site-footer ul + ul{                       /*splitar listan... så vi skiljer på 1 2 3 4 5 under SITE MAP så det blir 1 2 3  "mellanslag/split" 4 5*/
+    margin-top: 1rem;
+}
+
+.site-footer a{
+    color: white;
+    text-decoration: none;
+}
+
+.site-footer a:hover{                       /*Står inget om nå hora över dom... men bra att få nån form utav reaktion */
+    color: #8ACFE5;
+}
+
+/*>----MOBIL (700px och smallare)----<*/
+@media(max-width:700px){
+
+}
