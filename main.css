@@ -56,14 +56,9 @@ main{
 
 /*>----HAMBURGAR KNAPP----<*/
 
-.menu-close{
-    display: none;                      /*gömmer hamburgar menyn på desktop*/
+.menu-close,.menu-toggle {
+    display: none;                      /*gömmer/ÖPPNAR hamburgar menyn på desktop*/
 }
-
-.menu-toggle{
-    display: none;
-}
-
 
 /*>----MAIN PIC----<*/
 .main-pic{
