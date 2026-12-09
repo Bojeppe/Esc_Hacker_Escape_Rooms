@@ -49,7 +49,7 @@ export function createRoomCard(room) {
 
   const text = document.createElement("p");
   text.classList.add("room-text");
-  text.textContent = room.description;
+  text.textContent = room.description.slice(0, 50);
 
   const button = document.createElement("a");
   button.href = "#";
