@@ -129,6 +129,98 @@ body{
     z-index: 1;
 }
 
+.feature .feature-title, .feature .feature-text{
+    position: relative;
+    z-index: 2;             /*fixar så texten och titlen blir ovan på hinnan + är på bilderna*/
+    max-width: 640px;
+}
+
+.feature .feature-title{
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.feature .feature-text{
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+/*>----ABOUT----<*/
+.about{
+    text-align: center;
+    padding: 3rem 1.5rem 0;
+}
+
+.about-title{
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.about-text{
+    max-width: 640px;
+    line-height: 1.3;
+    margin: 0 auto 2.5rem;
+}
+
+.popular-buttons{
+    display: flex;
+    justify-content: center;
+    gap: 1rem; 
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+}
+
+/*>----HOW WE STARTED----<*/
+.get-started{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;    /*rad 2-4 = text , 1 och 5 = lite luft så texten hamnar mitten på höjden*/
+    color: white;
+    background: #021928;
+    min-height: 26rem;
+    overflow: hidden;
+}
+
+.get-started > img{
+    grid-column: 1/-1;                              /*hälften så ha*/
+    grid-row: 1/-1;
+    width: 100;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: 0;
+
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 50%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 50%);
+
+}
+
+.get-started .feature-title, .get-started .feature-text, .get-started >div{
+    grid-column: 1;
+    z-index:1;
+    position: relative;
+    max-width: 30rem;
+    margin-left:clamp(1.5rem, 8vw, 6rem);
+    padding-right: 1.5rem;
+}
+
+.get-started .feature-title{
+    grid-row: 2;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.get-started .feature-text{
+    grid-row: 3;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+
+
+
 
 
 
@@ -179,6 +271,7 @@ body{
 .site-footer a:hover{                       /*Står inget om nå hora över dom... men bra att få nån form utav reaktion */
     color: #8ACFE5;
 }
+
 
 /*>----MOBIL (700px och smallare)----<*/
 @media(max-width:700px){
