@@ -183,42 +183,136 @@ body{
 }
 
 .get-started > img{
-    grid-column: 1/-1;                              /*hälften så ha*/
+    grid-column: 2;                              /*hälften så ha*/
     grid-row: 1/-1;
-    width: 100;
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: right center;
+    object-position: cover;
     z-index: 0;
 
+    /*här har vi faden ifrån bildens vänstra kant in i mörkblåa färgen*/
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 50%);
     mask-image: linear-gradient(to right, transparent 0%, #000 50%);
-
 }
 
 .get-started .feature-title, .get-started .feature-text, .get-started >div{
     grid-column: 1;
-    z-index:1;
+    z-index:1;                                  /*Hamnar ovanpå bilden*/
     position: relative;
     max-width: 30rem;
-    margin-left:clamp(1.5rem, 8vw, 6rem);
-    padding-right: 1.5rem;
+    margin: 0 auto;                             /*centrerar blocket på den mörkblåa halvan*/
+    padding: 0 1.5rem;
+    text-align: center;
 }
 
 .get-started .feature-title{
     grid-row: 2;
-    font-size: 1.6rem;
+    font-size: 2rem;
     margin-bottom: 1rem;
 }
 
 .get-started .feature-text{
     grid-row: 3;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     margin-bottom: 1.5rem;
     line-height: 1.4;
 }
 
+.get-started >div{
+    grid-row: 4;
+}
 
+.get-started .btn-outline{
+    min-width: 0;
+    padding: 0.8rem 2.5rem;
+    font-size: 0.95rem;                 /*TA BORT eller lämna den, Beroende på vad du tycker ser bäst ut*/
+}
+
+/*>----STATS----<*/
+.stats{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    text-align: center;
+    padding: 4rem 1.5rem 2rem;
+    flex-wrap: wrap;
+}
+
+.stats-large{
+    flex-basis: 100%;                   /*basically fancy width*/
+    font-size: 2.6rem;
+}
+
+.stats-medium, .stats-text{
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.stats p{
+    flex-basis: 100%;                   /*FANCY WIDTH*/
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/*>----SOCIAL MEDIA----<*/
+
+.social-media{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 1.5rem 3rem;
+    flex-wrap: wrap;    
+}
+
+.social-media p{
+    order: -2;
+    flex-basis: 100%;
+    text-align: center;                 /*Follow us on texten blir centrerad*/
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.social-media img{
+    width: 70px;
+    height: 70px;
+}
+
+.social-media img:nth-of-type(2){           /*INSTAGRAM BLIR FÖRST som i figma, HTML ordningen är fel inte för det spelar roll men ajaha*/
+    order: -1;
+}
+
+/*>----AWARDS----<*/
+.awards{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-bottom: 4rem;
+    overflow: hidden;
+
+}
+
+.awards img{
+    flex: none;
+    display: block;
+    width: min(115%, 1400px);               /*115% på smala skärmar , blir aldrig bredare än 1400px*/
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1776 / 700;
+    object-fit: cover;
+    object-position: center;
+    
+}
+
+.awards-text{
+    flex-basis: 100%;                       /*texten hamnar nu under bilden*/
+    text-align: center;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    padding: 1.5rem 1.5rem 0;
+}
 
 
 
@@ -275,5 +369,183 @@ body{
 
 /*>----MOBIL (700px och smallare)----<*/
 @media(max-width:700px){
+
+    /*HEADER + hamburge menyn*/
+    .site-header{
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .logo{
+        width: 100px;
+    }
+
+   .brand h1{
+        font-size: 1.1rem;
+        max-width: 7rem;            /*3 textrader*/
+    }
+
+    /*MENYN PÅ MOBILEN */
+    .main-nav{
+        display: flex;   
+        flex-direction: column;
+        justify-content: center;       /*LÄNKARNA i mitten på höjden*/
+        align-items: center;           /* LÄNKARNA i mitten på bredden*/
+        position: fixed;                /*i webläsarfönstret*/
+        inset: 0;                       /*hela skärmen*/
+        z-index: 1000;                  /*OVANPÅ ALLT annat*/
+        background: rgba(230, 234, 235, 0) ;         /*ljusgrå genomsnylig som i figma - blir menyn*/
+        visibility: hidden;             /*gömd som standar - så den inte syns hela tin*/
+    }
+
+    .main-nav::before{                  /*MÖRKA MENYN/Lådan med Margin*/
+        content: "";
+        position: absolute;
+        inset: 1.1rem;                                    /*margin runt lådan*/
+        background: #021928;
+
+        box-shadow: 0 0 14px rgba(0, 0, 0, 0.3);        /*skugga på meny lådan OM DET ENS FINNS EN -_- */
+        z-index: -1;                    /*blir över "gråa bakgrunden" men bakom länkarna */
+    }
+
+    .main-nav::before, .main-nav ul, .menu-close{           /*panelen, länkarna, krysset är osynliga = när menyn är stängd*/
+        opacity: 0;
+    }
+
+    .main-nav.is-open{                                      /*ÖPPEN = gråa hinnan/hazen fadar in först - bli allt "genom skinligt innan det går över till menyn"*/
+        visibility: visible;
+        background-color: rgba(230, 234, 235, 0.5);
+        transition: background-color 0.2s ease;
+    }
+
+    .main-nav.is-open::before, .main-nav.is-open ul, .main-nav.is-open .menu-close{         /*sen så "fadar" panelen, länkarna och kryset in*/
+        opacity: 1;
+        transition: opacity 0.2s ease 0.15s;
+    }
+
+    .main-nav ul{                       /*SKRIVER ÖVER desktopens radlayout*/
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 2.5rem;
+        padding: 0;
+    }
+
+    .main-nav a{
+        font-size: 1.9rem;
+    }
+
+    /*X och Hamburgar menyn*/
+    .menu-close{
+        display: block;
+        background: none;
+        border: none;   
+        position: absolute;
+        padding: 0;
+        width: 40px;
+        top: 2rem;            /*TOP + RIGHT = vart KRYSSET ÄR*/
+        right: 2rem;          /*TOP + RIGHT = vart KRYSSET SITTER*/
+
+    }
+
+    .menu-close img{
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .menu-toggle{
+        display: block;
+        background: none;
+        border: none; 
+        width: 42px;
+        padding: 6px 0;
+    }
+
+    .menu-toggle img{
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /*KNAPAPRNA*/
+    .btn{
+        min-width: min(15rem, 100%);        /*knapparna ska fan inte göra sidan bredare på smala skärmar*/
+    }
+
+    .popular-buttons{
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 3rem;
+    }
+
+    .popular-buttons .btn-primary{
+        background: none;
+        color: #36769D;
+        text-decoration: underline;
+        min-width: 0;
+        padding: 0;
+    }
+
+    /*BANNERS*/
+    .feature{
+        min-height: 12rem;
+        padding: 3rem 1.5rem;
+    }
+
+    .feature .feature-title{
+        font-size: 1.2rem;
+    }
+
+    .feature .feature-text{
+        font-size: 1rem;
+    }
+
+    /*ABOUT*/
+    .about{
+        padding-top: 2.5rem;
+    }
+
+    .about-title{
+        font-size: 1.3rem;
+    }
+
+    .about-text{
+        margin-bottom: 2rem;
+    }
+
+    /*GET STARTED*/
+    .get-started{
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding-top: 2.5rem;
+    }
+
+    .get-started .feature-title, .get-started .feature-text, .get-started > div{
+        max-width: none;
+        margin: 0;
+        padding: 0 1.5rem;
+        text-align: center;
+    }
+    
+    .get-started .feature-title{}
+
+    .get-started .feature-text{}
+
+
+    /*STATS*/
+
+    /*AWARDS*/
+
+    /*FOOTER*/
+
+
+
+
+
 
 }
