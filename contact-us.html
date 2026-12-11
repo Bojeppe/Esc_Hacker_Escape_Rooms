@@ -6,9 +6,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us</title>
   <link rel="stylesheet" href="main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
 </head>
 
 <body class="form-background">
+  <header class="site-header">
+    <div class="header-content">
+      <a href="index.html">
+        <img class="logo" id="logo-contact-us" src="logo.svg">
+        <h1>Hacker Escape Rooms</h1>
+      </a>
+
+      <div class="contact-info">
+        <p>Telephone: <span>+46 743******</span></p>
+        <p>E-mail: <span>hackerESC@gmail.com</span></p>
+      </div>
+    </div>
+  </header>
+
   <div class="contact-us">
     <img src="images/learn-hacking.png" alt="">
     <form class="contact-us-form" action="">
@@ -25,7 +43,43 @@
     </form>
   </div>
 
-  <a href="index.html">Return to Home Page</a>
+  <a class="return-homepage" href="index.html">Return to Home Page</a>
+
+  <footer class="site-footer" id="contact-us-footer">
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>[Esc] Hacker Escape Rooms</h3>
+        <p>Quodsi haberent magnalia inter potentiam et divitias, et non illam quidem haec eo spectant haec
+          quoque vos omnino desit illud quo solo felicitatis libertatisque perficiuntur.</p>
+      </div>
+
+
+      <nav class="footer-column" aria-label="Site map">
+        <h3>Site map</h3>
+        <ul>
+          <li><a href="#story">The Story</a></li>
+          <li><a href="contact-us.html">Contact us</a></li>
+          <li><a href="#">Legal</a></li>
+        </ul>
+
+
+        <ul>
+          <li><a href="challenge.html?format=online">Play online</a></li>
+          <li><a href="challenge.html?format=offline">Play on-site</a></li>
+        </ul>
+      </nav>
+
+
+      <nav class="footer-column" aria-label="Social media">
+        <h3>Follow us on</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 </body>
 
 </html>
