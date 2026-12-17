@@ -38,6 +38,9 @@ let challengeId = "";
 document.addEventListener("click", (event) => {
     if (event.target.classList.contains("btn-small")) {
         challengeId = event.target.dataset.challengeId;
+        const players = document.querySelector("#bookingPlayers");
+players.min = event.target.dataset.minParticipants;
+players.max = event.target.dataset.maxParticipants;
         document.querySelector("#check-availability-modal").style.display = "block";
         document.querySelector("#modal-background").style.display = "block";
 

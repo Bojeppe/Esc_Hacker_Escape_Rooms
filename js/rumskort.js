@@ -56,6 +56,8 @@ export function createRoomCard(room) {
   button.classList.add("btn", "btn-primary", "btn-small");
   button.dataset.challengeId = room.id;
   button.dataset.challengeTitle = room.title;
+  button.dataset.minParticipants = room.minParticipants;
+  button.dataset.maxParticipants = room.maxParticipants;
   button.textContent = "Book this room";
 
   info.append(title, meta, text, button);
