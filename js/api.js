@@ -12,19 +12,19 @@ async function fetchJson(path, options){                                        
         response = await fetch(BASE_URL + path, options);                           // här blir det att vi hämtar BASE APIn och kollar väg + alternativ. FUNKAR INTE DET = ERROR
     } catch (error){
         //fetch kastar ett fel när servern inte går att nå t.ex om du inte har nå internet, servern är nere.
-        throw new Error("Could not reach the Server. Check your internet connection.");             
+        throw new Error("Could not reach the server. Please check your internet connection and try again.");             
     }
 
     let data;
     try{
         data= await response.json();
     } catch (error){
-        throw new Error("The Server sent a response we could not read.");     
+        throw new Error("The server sent a response that could not be read. Please try again later.");    
     }
 
     //APIn skickar ett objekt med felinfo. Är TRUE vid koder som 200. 2XX =  ALLT GICK BRA, FALSE vid fel som 400-500. 4XX = Klientfel(mitt fel), felaktig data/format i requesten, resursen finns inte, för många anrop osv. 5XX = Serverfel
     if(!response.ok){
-        throw new Error(data.message || data.error || "Request Failed ("+ response.status +")");
+        throw new Error(data.message || data.error || "Request failed (" + response.status + ")");
     }
 
     return data;
