@@ -641,7 +641,14 @@ main{
         /*fixar storlkene på titlarna i footer*/
     }
 
+}
 
+/*>----Fyra korten (1440px och bredare)----<*/
+@media(min-width: 1440px){
+    #all-rooms {
+        max-width: 1600px;
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .form-background {
